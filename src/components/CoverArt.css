@@ -1,0 +1,46 @@
+.cover-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Mirrored when the spiral is on the other side */
+[data-side='right'] .cover-art { transform: scaleX(-1); }
+
+.cover-art-frame {
+  position: absolute;
+  inset: 18px 18px 18px 34px;
+  border: 4px double #e9bf5f;
+  border-radius: 6px;
+}
+
+.cover-art-branch {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(62%, 380px);
+}
+
+.cover-art-branch-low {
+  inset: auto auto 0 14px;
+  transform: rotate(180deg);
+}
+
+.cover-art-lantern {
+  position: absolute;
+  top: 0;
+  transform-origin: top;
+  animation: sway 4s ease-in-out infinite alternate;
+}
+
+.cover-art-lantern-big { left: 14%; width: clamp(52px, 13%, 84px); }
+.cover-art-lantern-small { left: 30%; width: clamp(34px, 8%, 54px); animation-delay: -2s; }
+
+@keyframes sway {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-art-lantern { animation: none; }
+}

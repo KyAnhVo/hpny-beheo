@@ -1,0 +1,32 @@
+.fireworks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fireworks-burst { position: absolute; }
+
+.fireworks-burst i {
+  position: absolute;
+  width: 4px;
+  height: 14px;
+  border-radius: 4px;
+  background: currentColor;
+  opacity: 0;
+}
+
+[data-opened='true'] .fireworks-burst i {
+  animation: spark 3s ease-out var(--delay) infinite;
+}
+
+/* Each spark points along its own angle, then flies outward */
+@keyframes spark {
+  0% { opacity: 0; transform: rotate(var(--angle)) translateY(0) scaleY(0.3); }
+  8% { opacity: 1; }
+  45%, 100% { opacity: 0; transform: rotate(var(--angle)) translateY(-110px) scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fireworks { display: none; }
+}

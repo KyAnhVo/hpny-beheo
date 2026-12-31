@@ -1,0 +1,137 @@
+.book {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #5a3426, #24130f 80%);
+  color: #4a1f1a;
+  font-family: Georgia, 'Times New Roman', serif;
+  touch-action: pan-y pinch-zoom; /* leaves sideways swipes to us */
+}
+
+/* The open book. It is one page wide: right-hand pages sit inside it, and
+   left-hand pages hang off its left edge, across the spine. */
+.book-spread {
+  --gap: 8px; /* space between facing pages */
+  --turn: 0.9s;
+  --ease: cubic-bezier(0.45, 0, 0.55, 1);
+  position: absolute;
+  inset: 12px 0;
+  width: min(100% - 28px, 78dvh);
+  margin: 0 auto;
+  perspective: 2200px;
+  perspective-origin: calc(var(--gap) / -2) 50%;
+  transition: transform var(--turn) var(--ease);
+  will-change: transform;
+}
+
+/* Shift the whole book so the left-hand page is centered */
+.book-spread[data-view='left'] { transform: translateX(calc(100% + var(--gap))); }
+
+/* ---- Sheets: a front and a back page, hinged on the spine ---- */
+
+.book-sheet {
+  position: absolute;
+  inset: 0;
+  transform-origin: calc(var(--gap) / -2) 50%;
+  transform-style: preserve-3d;
+  /* The moving sheet stays on top for the whole flip: it rises at once when
+     turning forward, and only drops after it has landed when turning back. */
+  transition: transform var(--turn) var(--ease), z-index 0s var(--z-delay, var(--turn));
+  will-change: transform;
+}
+
+.book-sheet[data-turned='true'] { --z-delay: 0s; transform: rotateY(-180deg); }
+
+.book-page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 35%);
+  backface-visibility: hidden;
+  isolation: isolate; /* keeps z-index inside a page from showing on its reverse */
+}
+
+/* Inside of the back cover */
+.book-blank {
+  height: 100%;
+  background: radial-gradient(circle at 50% 40%, #c62a20, #8e1414 80%);
+}
+
+/* --gutter-* tells the page's content how much room the spiral needs */
+.book-page[data-side='left'] { --gutter-left: 18px; }
+.book-page[data-side='right'] { --gutter-right: 18px; transform: rotateY(180deg); }
+
+/* ---- Spiral: holes belong to the pages, rings to the spine ---- */
+
+.book-page::after,
+.book-spine {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  background-repeat: no-repeat round; /* always a whole number of rings */
+}
+
+.book-page::after {
+  width: 14px;
+  background-image: radial-gradient(circle at 7px 19px, #241310 4px, transparent 4.5px);
+  background-size: 14px 30px;
+}
+
+.book-page[data-side='left']::after { left: 0; }
+.book-page[data-side='right']::after { right: 0; }
+
+.book-spine {
+  left: calc(var(--gap) / -2 - 16px);
+  z-index: 100;
+  width: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='30' fill='none' stroke-linecap='round'%3E%3Cpath d='M5 19C6 7 26 7 27 19' stroke='%236b5320' stroke-width='5'/%3E%3Cpath d='M5 18.500C6 6.500 26 6.500 27 18.500' stroke='%23f0cf7a' stroke-width='2'/%3E%3C/svg%3E");
+  background-size: 32px 30px;
+  pointer-events: none;
+}
+
+/* ---- Controls ---- */
+
+.book-progress {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: #f0cf7a;
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.book-button {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 48px;
+  height: 48px;
+  padding: 0 0 4px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(36 19 15 / 65%);
+  color: #fff4e6;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: opacity 0.2s, background 0.2s;
+}
+
+.book-button:hover { background: rgb(36 19 15 / 90%); }
+.book-button:focus-visible { outline: 2px solid #f0cf7a; }
+.book-button:disabled { opacity: 0; pointer-events: none; }
+.book-prev { left: 16px; }
+.book-next { right: 16px; }
+
+/* Phones swipe, so they don't need buttons */
+@media (hover: none) {
+  .book-button { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-spread,
+  .book-sheet { transition: none; }
+}

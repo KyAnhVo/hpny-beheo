@@ -1,0 +1,152 @@
+.photo-slide {
+  container-type: size; /* lets the photos measure the page */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* photo and letter sit mid-page as a group */
+  gap: 1rem;
+  box-sizing: border-box;
+  height: 100%;
+  margin: 0;
+  padding: 1rem;
+  padding-right: calc(1rem + var(--gutter-right, 0px));
+  padding-left: calc(1rem + var(--gutter-left, 0px));
+  background: #e3c9a0; /* scrapbook paper */
+}
+
+/* ---- Title on white tape ---- */
+
+.photo-slide-title {
+  position: relative;
+  z-index: 1; /* sticks on top of the frames */
+  isolation: isolate;
+  flex: none;
+  align-self: center;
+  box-sizing: border-box;
+  max-width: 88%;
+  margin: 0 0 calc(-1rem - 7px); /* cancels the gap and overlaps the frame edge */
+  padding: 0.45rem 1.75rem;
+  color: #3a2a24;
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  transform: rotate(-1.5deg);
+}
+
+/* The tape's shadow, tucked in so it doesn't show past the zigzag ends */
+.photo-slide-title::after {
+  content: '';
+  position: absolute;
+  inset: 4px 8px 2px;
+  z-index: -2;
+  box-shadow: 0 2px 5px 2px rgb(60 30 10 / 35%);
+}
+
+/* The tape itself: slightly see-through, with zigzag cut ends */
+.photo-slide-title::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgb(255 255 255 / 95%), rgb(250 250 250 / 85%) 50%, rgb(255 255 255 / 95%));
+  clip-path: polygon(
+    0 0, 100% 0,
+    calc(100% - 6px) 12.5%, 100% 25%, calc(100% - 6px) 37.5%, 100% 50%,
+    calc(100% - 6px) 62.5%, 100% 75%, calc(100% - 6px) 87.5%, 100% 100%,
+    0 100%,
+    6px 87.5%, 0 75%, 6px 62.5%, 0 50%, 6px 37.5%, 0 25%, 6px 12.5%
+  );
+}
+
+/* ---- Framed photos ---- */
+
+.photo-slide-images {
+  --gap: 12px;
+  --mat: 10px;
+  --frame: 8px;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.photo-slide-images[data-many='true'] {
+  --mat: 5px;
+  --frame: 5px;
+}
+
+.photo-slide-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+/* The frame is the image's own border and padding, so it always hugs the
+   photo. Only max sizes are set: the photo is never cropped or stretched.
+   Together the rows take at most 70% of the page height (cqh = 1% of it). */
+.photo-slide-photo {
+  box-sizing: border-box;
+  flex: none;
+  max-width: calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns));
+  max-height: calc((70cqh - (var(--rows) - 1) * var(--gap)) / var(--rows));
+  padding: var(--mat);
+  border: var(--frame) solid #8a5a3a;
+  background: #fffaf0;
+  box-shadow: 0 6px 18px rgb(60 30 10 / 40%);
+}
+
+/* ---- Letter ---- */
+
+/* The striped airmail edge is this box showing around the paper */
+.photo-slide-letter {
+  position: relative;
+  display: flex;
+  align-self: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 40rem;
+  min-height: 0; /* lets a very long letter shrink to fit, then scroll */
+  padding: 8px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #c8453b 0 14px, #fffaf0 14px 28px, #3d6590 28px 42px, #fffaf0 42px 56px
+  );
+  box-shadow: 0 6px 18px rgb(60 30 10 / 40%);
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+}
+
+[data-opened='true'] .photo-slide-letter {
+  opacity: 1;
+  transform: none;
+}
+
+.photo-slide-paper {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto; /* a very long letter scrolls */
+  background: #fffaf0;
+}
+
+.photo-slide-letter p {
+  --line: 2rem; /* text and ruled lines share this, so they stay lined up */
+  margin: 0;
+  padding: var(--line) 1.5rem; /* one empty line above and below */
+  background: repeating-linear-gradient(
+    transparent 0 calc(var(--line) - 1px), #b9cbdc calc(var(--line) - 1px) var(--line)
+  );
+  color: #3a2a24;
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: var(--line);
+  overflow-wrap: break-word;
+  white-space: pre-line; /* line breaks in your letter are kept */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-slide-letter { transition: none; }
+}

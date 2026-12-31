@@ -1,0 +1,50 @@
+.text-slide {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  height: 100%;
+  padding-right: var(--gutter-right, 0px);
+  padding-left: var(--gutter-left, 0px);
+  background: #f8ecd4;
+}
+
+/* First and last pages of the book: red lacquer with gold lettering */
+[data-cover] .text-slide {
+  background: radial-gradient(circle at 50% 40%, #c62a20, #8e1414 80%);
+  color: #ffdf8e;
+}
+
+.text-slide-words {
+  position: relative; /* keeps the text above decorations */
+  max-width: 32rem;
+  padding: 2rem;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+[data-opened='true'] .text-slide-words {
+  opacity: 1;
+  transform: none;
+}
+
+.text-slide h2 {
+  margin: 0;
+  font-size: clamp(2.5rem, 11vw, 5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.text-slide p {
+  margin: 1.25rem 0 0;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  white-space: pre-line; /* line breaks in your message are kept */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-slide-words { transition: none; }
+}
