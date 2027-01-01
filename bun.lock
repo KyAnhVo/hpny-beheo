@@ -5,6 +5,7 @@
     "": {
       "name": "hpny-beheo",
       "dependencies": {
+        "@fontsource/dancing-script": "^6.0.2",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
       },
@@ -42,6 +43,8 @@
     "@devframes/service-open": ["@devframes/service-open@1.6.0", "", { "dependencies": { "pathe": "^2.0.3" }, "peerDependencies": { "devframe": "1.6.0" } }, "sha512-s7ppubZVwo5cfm5j9HwYMVWNn0oiq0ZehQk6z0VD43ENlVwQuHE+6+G5EJ7v5Syve/05J5DoFdcbLkZwgcuf6g=="],
 
     "@devframes/vite": ["@devframes/vite@1.6.0", "", { "dependencies": { "pathe": "^2.0.3" }, "peerDependencies": { "@devframes/hub": "1.6.0", "@devframes/hub-ui": "1.6.0", "devframe": "1.6.0", "vite": "^7.0.0 || ^8.0.0" }, "optionalPeers": ["@devframes/hub", "@devframes/hub-ui", "vite"] }, "sha512-Y7LZ2FLZrwWAg3g7IEwnexD3xoLDh+O5Qh9XhiNpHqBUGxEMY11k5Y6JppcrLHf3SNvFyJYJ5lblWxexCk+RWQ=="],
+
+    "@fontsource/dancing-script": ["@fontsource/dancing-script@6.0.2", "", {}, "sha512-SicSBzP73cWVMF7PEXRXxXMX3eqAiEZT/0DPaF3zUWI9UNfg9qdyRo1DPsS5YLeyYKCxYGRg4wZ3MkMawoCwqQ=="],
 
     "@json-render/core": ["@json-render/core@0.23.2", "", { "dependencies": { "zod": "^4.3.6" } }, "sha512-2BRXjS2uWLLmlPnlw9kvtCYJFSmnYqBhUyqf6dx7MheKhedGoz80rf4s0XTdGDVue2MLwnFqpcamcEnHi1HLeQ=="],
 

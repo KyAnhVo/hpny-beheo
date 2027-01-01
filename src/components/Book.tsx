@@ -1,5 +1,6 @@
 import { Children, isValidElement, useEffect, useRef, useState } from 'react'
 import type { ReactNode, TouchEvent } from 'react'
+import BorderSlide from './BorderSlide'
 import CoverArt from './CoverArt'
 import TextSlide from './TextSlide'
 import './Book.css'
@@ -31,10 +32,13 @@ function Book({ children }: { children: ReactNode }) {
   const [furthest, setFurthest] = useState(0) // last page revealed so far
   const touch = useRef({ x: 0, y: 0 })
 
-  for (const cover of [pages[0], pages[last]]) {
-    if (!isValidElement(cover) || cover.type !== TextSlide) {
-      throw new Error('Book: the first and last pages must be a <TextSlide>')
-    }
+  const front = pages[0]
+  const back = pages[last]
+  if (!isValidElement(front) || front.type !== BorderSlide) {
+    throw new Error('Book: the first page must be a <BorderSlide>')
+  }
+  if (!isValidElement(back) || back.type !== TextSlide) {
+    throw new Error('Book: the last page must be a <TextSlide>')
   }
 
   function turn(step: number) {

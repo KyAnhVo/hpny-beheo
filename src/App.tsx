@@ -1,4 +1,5 @@
 import Book from './components/Book'
+import BorderSlide from './components/BorderSlide'
 import Fireworks from './components/Fireworks'
 import PhotoSlide from './components/PhotoSlide'
 import TextSlide from './components/TextSlide'
@@ -41,7 +42,11 @@ import hinh_dim from './assets/2026-12/heo-selfie.webp'
 function App() {
   return (
     <Book>
-      <TextSlide title="Nhìn lại 2026" subtitle="❤️🐖 Album 2026 của heo Bi với heo Na 🐖❤️" />
+      <BorderSlide
+        owned_by={["heo Bi", "heo Na"]}
+        title="Nhìn lại 2026"
+        subtitle="❤️🐖 Album 2026 của heo Bi với heo Na 🐖❤️"
+      />
 
       <TextSlide title="September" subtitle="❤️ Hồi mới yêu nèeeee ❤️" />
       <PhotoSlide
